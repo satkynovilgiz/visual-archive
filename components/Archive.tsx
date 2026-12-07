@@ -1,0 +1,190 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PRICE_MAX, type Artwork, type Category } from "@/lib/artworks";
+import { applyFilters, type FilterState } from "@/lib/filter";
+import { SITE_NAME } from "@/lib/format";
+import ArtworkDetail from "./ArtworkDetail";
+import ArtworkGrid from "./ArtworkGrid";
+import Newsletter from "./Newsletter";
+import Sidebar from "./Sidebar";
+
+const initialFilters: FilterState = {
+  query: "",
+  deep: false,
+  category: null,
+  subcategory: null,
+  sort: "default",
+  priceMin: 0,
+  priceMax: PRICE_MAX,
+};
+
+function useColumns() {
+  const [cols, setCols] = useState(6);
+  useEffect(() => {
+    const read = () => {
+      const w = window.innerWidth;
+      setCols(w < 768 ? 3 : w < 1024 ? 4 : w < 1280 ? 5 : 6);
+    };
+    read();
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  return cols;
+}
+
+export default function Archive({ artworks, categories }: { artworks: Artwork[]; categories: Category[] }) {
+  const [filters, setFiltersState] = useState<FilterState>(initialFilters);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [newsletter, setNewsletter] = useState(false);
+  const [selected, setSelected] = useState<Artwork | null>(null);
+  const [hiddenId, setHiddenId] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const columns = useColumns();
+
+  const setFilters = useCallback((u: Partial<FilterState>) => setFiltersState((f) => ({ ...f, ...u })), []);
+  const items = useMemo(() => applyFilters(artworks, filters), [artworks, filters]);
+  const waveKey = useMemo(() => items.map((a) => a.id).join(","), [items]);
+
+  const tileMedia = useCallback(
+    (id: string) => scrollRef.current?.querySelector<HTMLElement>(`[data-id="${id}"] [data-media]`) ?? null,
+    [],
+  );
+
+  const getOriginRect = useCallback(() => {
+    if (!selected) return null;
+    const el = tileMedia(selected.id);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    // Off-screen tiles fall back to a fade.
+    if (r.bottom < 0 || r.top > window.innerHeight) return null;
+    return r;
+  }, [selected, tileMedia]);
+
+  const open = (a: Artwork) => {
+    setMenuOpen(false);
+    setSelected(a);
+    setHiddenId(a.id);
+  };
+
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (!selected || items.length < 2) return;
+      const i = items.findIndex((a) => a.id === selected.id);
+      const next = items[(i + dir + items.length) % items.length];
+      setSelected(next);
+      setHiddenId(next.id);
+      // Keep the grid underneath in step so closing flies back to the right tile.
+      tileMedia(next.id)?.scrollIntoView({ block: "nearest" });
+    },
+    [items, selected, tileMedia],
+  );
+
+  // The grid lives in its own scroll container, so the page behind the
+  // overlay never moves: scroll position is preserved when the detail closes.
+  const overlayOpen = selected !== null || newsletter;
+
+  return (
+    <div className="flex h-screen overflow-hidden">
+      <Sidebar
+        open={menuOpen}
+        categories={categories}
+        filters={filters}
+        setFilters={setFilters}
+        onNewsletter={() => {
+          setMenuOpen(false);
+          setNewsletter(true);
+        }}
+        onNavigate={() => scrollRef.current?.scrollTo({ top: 0 })}
+      />
+
+      {/* Tap-away area for the mobile drawer */}
+      <div
+        aria-hidden
+        onClick={() => setMenuOpen(false)}
+        className={`fixed inset-0 z-40 md:hidden ${menuOpen ? "block" : "hidden"}`}
+      />
+
+      <div
+        ref={scrollRef}
+        className={`no-scrollbar flex-1 overflow-y-auto overscroll-contain transition-opacity duration-700 ease-out ${
+          newsletter ? "opacity-0" : "opacity-100"
+        }`}
+        inert={overlayOpen}
+      >
+        <header className="sticky top-0 z-30 flex min-h-[4.5rem] items-center justify-between bg-white/85 px-5 py-4 backdrop-blur md:hidden">
+          <Link
+            href="/"
+            className={`text-sm font-semibold tracking-tight text-zinc-900 transition-opacity duration-300 ${
+              menuOpen ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            {SITE_NAME}
+          </Link>
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="relative z-[55] -mr-2 flex h-10 w-10 items-center justify-center text-zinc-900"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              {[0, 1, 2].map((i) => {
+                const t =
+                  i === 0
+                    ? menuOpen
+                      ? "rotate(45deg)"
+                      : "translateY(-4px)"
+                    : i === 2
+                      ? menuOpen
+                        ? "rotate(-45deg)"
+                        : "translateY(4px)"
+                      : "none";
+                return (
+                  <line
+                    key={i}
+                    x1="3"
+                    y1="10"
+                    x2="17"
+                    y2="10"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    style={{
+                      transformBox: "fill-box",
+                      transformOrigin: "center",
+                      transition: "transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease",
+                      transform: t,
+                      opacity: i === 1 && menuOpen ? 0 : 1,
+                    }}
+                  />
+                );
+              })}
+            </svg>
+          </button>
+        </header>
+
+        <main className="px-4 py-6 sm:px-8 sm:py-8">
+          <ArtworkGrid items={items} waveKey={waveKey} hiddenId={hiddenId} onOpen={open} columns={columns} />
+        </main>
+      </div>
+
+      {selected && (
+        <ArtworkDetail
+          key="detail"
+          artwork={selected}
+          getOriginRect={getOriginRect}
+          onClosingStart={() => {}}
+          onClosed={() => {
+            setSelected(null);
+            setHiddenId(null);
+          }}
+          onStep={step}
+        />
+      )}
+
+      <Newsletter open={newsletter} onClose={() => setNewsletter(false)} />
+    </div>
+  );
+}
