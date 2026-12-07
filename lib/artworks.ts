@@ -49,7 +49,7 @@ export const categories: Category[] = [
   { slug: "paintings", name: "Paintings", subcategories: [{ slug: "oil", name: "Oil" }, { slug: "acrylic", name: "Acrylic" }] },
   { slug: "drawings", name: "Drawings", subcategories: [{ slug: "ink", name: "Ink" }] },
   { slug: "prints", name: "Prints", subcategories: [{ slug: "screenprint", name: "Screenprint" }, { slug: "risograph", name: "Risograph" }] },
-  { slug: "objects", name: "Objects", subcategories: [{ slug: "ceramics", name: "Ceramics" }, { slug: "sculpture", name: "Sculpture" }] },
+  { slug: "objects", name: "Objects", subcategories: [{ slug: "ceramics", name: "Ceramics" }, { slug: "sculpture", name: "Sculpture" }, { slug: "still-life", name: "Still life" }] },
 ];
 
 export const PRICE_MAX = 5000;
@@ -1065,5 +1065,26 @@ export const artworks: Artwork[] = [
       alt: "Open Vessel"
     },
     imageScale: 1
-  }
+  },
+  {
+    id: "aw-40",
+    slug: "matcha",
+    title: "Matcha",
+    year: 2026,
+    category: "objects",
+    subcategories: ["still-life"],
+    medium: "Still life",
+    dimensions: "—",
+    price: null,
+    description: "Iced matcha latte. Placeholder description: replace with a note about the work.",
+    tags: ["matcha", "green", "drink"],
+    createdAt: "2026-12-07T14:11:00.000Z",
+    image: {
+      src: "/artworks/pngtree-iced-matcha-latte-in-a-plastic-cup-png-image_16393408.png",
+      width: 505,
+      height: 361,
+      alt: "Iced matcha latte in a plastic cup",
+    },
+    imageScale: 1,
+  },
 ];
