@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 interface Props {
   min: number;
@@ -13,6 +13,19 @@ interface Props {
 /** Two square thumbs on a hairline track. Drag, or focus a thumb and use arrow keys. */
 export default function PriceRange({ min, max, limit, step = 50, onChange }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
+  // Latest values, so several key presses or pointer moves between renders
+  // build on each other instead of all starting from the same stale value.
+  const latest = useRef({ min, max });
+  useEffect(() => {
+    latest.current = { min, max };
+  }, [min, max]);
+  const emit = useCallback(
+    (nextMin: number, nextMax: number) => {
+      latest.current = { min: nextMin, max: nextMax };
+      onChange(nextMin, nextMax);
+    },
+    [onChange],
+  );
   const pct = (v: number) => (v / limit) * 100;
 
   const valueAt = useCallback(
@@ -33,8 +46,9 @@ export default function PriceRange({ min, max, limit, step = 50, onChange }: Pro
     target.focus();
     const move = (ev: PointerEvent) => {
       const v = valueAt(ev.clientX);
-      if (which === "min") onChange(Math.min(v, max - step), max);
-      else onChange(min, Math.max(v, min + step));
+      const { min, max } = latest.current;
+      if (which === "min") emit(Math.min(v, max - step), max);
+      else emit(min, Math.max(v, min + step));
     };
     const up = () => {
       target.removeEventListener("pointermove", move);
@@ -50,8 +64,9 @@ export default function PriceRange({ min, max, limit, step = 50, onChange }: Pro
   const onTrackDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
     const v = valueAt(e.clientX);
-    if (Math.abs(v - min) <= Math.abs(v - max)) onChange(Math.min(v, max - step), max);
-    else onChange(min, Math.max(v, min + step));
+    const { min, max } = latest.current;
+    if (Math.abs(v - min) <= Math.abs(v - max)) emit(Math.min(v, max - step), max);
+    else emit(min, Math.max(v, min + step));
   };
 
   const onKey = (which: "min" | "max") => (e: React.KeyboardEvent) => {
@@ -59,8 +74,9 @@ export default function PriceRange({ min, max, limit, step = 50, onChange }: Pro
       e.key === "ArrowRight" || e.key === "ArrowUp" ? step : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -step : 0;
     if (!delta) return;
     e.preventDefault();
-    if (which === "min") onChange(Math.max(0, Math.min(min + delta, max - step)), max);
-    else onChange(min, Math.min(limit, Math.max(max + delta, min + step)));
+    const { min, max } = latest.current;
+    if (which === "min") emit(Math.max(0, Math.min(min + delta, max - step)), max);
+    else emit(min, Math.min(limit, Math.max(max + delta, min + step)));
   };
 
   const label = (v: number) => (v >= limit ? `$${limit}+` : `$${v}`);
