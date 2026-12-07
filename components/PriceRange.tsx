@@ -54,6 +54,14 @@ export default function PriceRange({ min, max, limit, step = 50, onChange }: Pro
     else onChange(min, Math.max(v, min + step));
   };
 
+  const onKey = (which: "min" | "max") => (e: React.KeyboardEvent) => {
+    const delta =
+      e.key === "ArrowRight" || e.key === "ArrowUp" ? step : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -step : 0;
+    if (!delta) return;
+    e.preventDefault();
+    if (which === "min") onChange(Math.max(0, Math.min(min + delta, max - step)), max);
+    else onChange(min, Math.min(limit, Math.max(max + delta, min + step)));
+  };
 
   const label = (v: number) => (v >= limit ? `$${limit}+` : `$${v}`);
 
@@ -82,6 +90,7 @@ export default function PriceRange({ min, max, limit, step = 50, onChange }: Pro
               aria-valuenow={v}
               aria-valuetext={label(v)}
               onPointerDown={startDrag(which)}
+              onKeyDown={onKey(which)}
               className="absolute h-2 w-2 -translate-x-1/2 cursor-grab bg-zinc-900 outline-none ring-zinc-900 ring-offset-2 focus-visible:ring-1 active:cursor-grabbing"
               style={{ left: `${pct(v)}%` }}
             />
