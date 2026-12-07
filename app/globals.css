@@ -3,6 +3,21 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Grid system: 6 → 5 → 4 → 3 columns, 36px gap (12px on small screens),
+     rows spaced at half the column gap. */
+  --grid-cols: 6;
+  --grid-gap: 36px;
+  --row-ratio: 0.5;
+}
+
+@media (max-width: 1279.98px) {
+  :root { --grid-cols: 5; }
+}
+@media (max-width: 1023.98px) {
+  :root { --grid-cols: 4; }
+}
+@media (max-width: 767.98px) {
+  :root { --grid-cols: 3; --grid-gap: 12px; }
 }
 
 @theme inline {
@@ -10,17 +25,4 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
