@@ -15,6 +15,17 @@ interface Props {
 export default function Newsletter({ open, onClose }: Props) {
   const [notice, setNotice] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  // Remember what opened the overlay and give focus back when it closes.
+  useEffect(() => {
+    if (open) {
+      returnFocus.current = document.activeElement as HTMLElement | null;
+    } else if (returnFocus.current) {
+      returnFocus.current.focus({ preventScroll: true });
+      returnFocus.current = null;
+    }
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
