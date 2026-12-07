@@ -26,3 +26,14 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Original uses Berkeley Mono (commercial). Geist Mono is the free stand-in;
+     swap --app-font for a licensed face if you have one. */
+  font-family: var(--app-font, var(--font-geist-mono)), ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: var(--app-tracking, normal);
+  font-size: 12px;
+  overscroll-behavior: none;
+}
