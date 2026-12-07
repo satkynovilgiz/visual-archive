@@ -44,3 +44,10 @@ export interface Artwork {
   /** Optional link shown in the detail view. */
   externalUrl?: string;
 }
+
+export const categories: Category[] = [
+  { slug: "paintings", name: "Paintings", subcategories: [{ slug: "oil", name: "Oil" }, { slug: "acrylic", name: "Acrylic" }] },
+  { slug: "drawings", name: "Drawings", subcategories: [{ slug: "ink", name: "Ink" }] },
+  { slug: "prints", name: "Prints", subcategories: [{ slug: "screenprint", name: "Screenprint" }, { slug: "risograph", name: "Risograph" }] },
+  { slug: "objects", name: "Objects", subcategories: [{ slug: "ceramics", name: "Ceramics" }, { slug: "sculpture", name: "Sculpture" }] },
+];
