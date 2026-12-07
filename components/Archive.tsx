@@ -42,6 +42,18 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
   const [hiddenId, setHiddenId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const columns = useColumns();
+  const returnFocusId = useRef<string | null>(null);
+
+  // After the detail view closes and the grid is interactive again, return
+  // keyboard focus to the tile of the artwork that was last shown.
+  useEffect(() => {
+    if (selected || !returnFocusId.current) return;
+    const id = returnFocusId.current;
+    returnFocusId.current = null;
+    scrollRef.current
+      ?.querySelector<HTMLButtonElement>(`[data-id="${id}"] button`)
+      ?.focus({ preventScroll: true });
+  }, [selected]);
 
   const setFilters = useCallback((u: Partial<FilterState>) => setFiltersState((f) => ({ ...f, ...u })), []);
   const items = useMemo(() => applyFilters(artworks, filters), [artworks, filters]);
@@ -178,6 +190,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
           getOriginRect={getOriginRect}
           onClosingStart={() => {}}
           onClosed={() => {
+            returnFocusId.current = selected.id;
             setSelected(null);
             setHiddenId(null);
           }}

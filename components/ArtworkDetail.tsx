@@ -31,12 +31,15 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
   const imageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const phase = useRef<"opening" | "open" | "closing">("opening");
   const [shown, setShown] = useState(false);
   const reduced = useRef(false);
 
   // Opening: fly the image from the tile into place.
   useLayoutEffect(() => {
+    // Move focus into the dialog so keyboard input goes here, not the grid.
+    dialogRef.current?.focus({ preventScroll: true });
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = imageRef.current;
     const origin = getOriginRect();
@@ -125,7 +128,14 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={artwork.title} className="fixed inset-0 z-[60]">
+    <div
+      ref={dialogRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label={artwork.title}
+      className="fixed inset-0 z-[60] outline-none"
+    >
       <div ref={backdropRef} className="absolute inset-0 bg-white" />
       <div data-detail-overlay onClick={onClick} className="no-scrollbar absolute inset-0 overflow-y-auto">
         <div className="mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-12 px-8 py-16 md:grid-cols-2 md:gap-16 md:px-12">
