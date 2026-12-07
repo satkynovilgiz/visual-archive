@@ -97,6 +97,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
           setNewsletter(true);
         }}
         onNavigate={() => scrollRef.current?.scrollTo({ top: 0 })}
+        inert={overlayOpen}
       />
 
       {/* Tap-away area for the mobile drawer */}
