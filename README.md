@@ -10,6 +10,17 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
+## Checks
+
+```bash
+npm test           # unit tests (Vitest): filtering, sorting, catalogue integrity
+npm run typecheck
+npm run lint
+npm run build
+```
+
+The catalogue test also confirms that every image in `lib/artworks.ts` exists in `public/artworks/`. It only runs that check when the images are present locally, since they're git-ignored.
+
 ## Structure
 
 - `lib/artworks.ts` holds the typed catalogue: categories and artworks.
