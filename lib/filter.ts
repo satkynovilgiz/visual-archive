@@ -22,3 +22,48 @@ export interface FilterState {
   priceMin: number;
   priceMax: number;
 }
+
+function normalize(s: string) {
+  return s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+function matchesQuery(a: Artwork, query: string, deep: boolean) {
+  const q = normalize(query.trim());
+  if (!q) return true;
+  if (!deep) return normalize(`${a.title} ${a.medium}`).includes(q);
+  const haystack = normalize(
+    [a.title, a.medium, a.description, a.dimensions, String(a.year), a.category, ...a.subcategories, ...a.tags].join(" "),
+  );
+  return q.split(/\s+/).every((word) => haystack.includes(word));
+}
+
+function matchesPrice(a: Artwork, min: number, max: number) {
+  const full = min <= 0 && max >= PRICE_MAX;
+  if (full) return true;
+  if (a.price === null) return false;
+  if (a.price < min) return false;
+  return max >= PRICE_MAX || a.price <= max;
+}
+
+export function applyFilters(items: Artwork[], f: FilterState): Artwork[] {
+  const out = items.filter(
+    (a) =>
+      (!f.category || a.category === f.category) &&
+      (!f.subcategory || a.subcategories.includes(f.subcategory)) &&
+      matchesPrice(a, f.priceMin, f.priceMax) &&
+      matchesQuery(a, f.query, f.deep),
+  );
+  const price = (a: Artwork, empty: number) => a.price ?? empty;
+  switch (f.sort) {
+    case "latest":
+      return out.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    case "oldest":
+      return out.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    case "price-asc":
+      return out.sort((a, b) => price(a, Infinity) - price(b, Infinity));
+    case "price-desc":
+      return out.sort((a, b) => price(b, -Infinity) - price(a, -Infinity));
+    default:
+      return out;
+  }
+}
