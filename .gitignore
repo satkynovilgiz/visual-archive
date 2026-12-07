@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local reference images (third-party photos, do not publish)
+/public/artworks/*.webp
