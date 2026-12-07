@@ -37,3 +37,6 @@ body {
   font-size: 12px;
   overscroll-behavior: none;
 }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
