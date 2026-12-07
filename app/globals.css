@@ -40,3 +40,36 @@ body {
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Tiles & hover effect (lift image, label rises in below) ---------- */
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: calc(var(--grid-gap) * var(--row-ratio));
+}
+
+.tile {
+  --label-dur: 100ms;
+  --img-dur: 100ms;
+  --lift: 8px;
+  --anim-distance: 4px;
+}
+
+.tile-media {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.tile-media-scale {
+  transform: scale(var(--image-scale, 1));
+  transform-origin: 50%;
+}
+
+.tile-media-img {
+  transition:
+    transform var(--img-dur) cubic-bezier(0.2, 0, 0, 1),
+    filter var(--img-dur) ease,
+    opacity var(--img-dur) ease;
+}
