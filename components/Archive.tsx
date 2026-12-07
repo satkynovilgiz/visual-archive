@@ -126,7 +126,13 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
         }`}
         inert={overlayOpen}
       >
-        <header className="sticky top-0 z-30 flex min-h-[4.5rem] items-center justify-between bg-white/85 px-5 py-4 backdrop-blur md:hidden">
+        <header
+          className={`sticky top-0 flex min-h-[4.5rem] items-center justify-between bg-white/85 px-5 py-4 backdrop-blur md:hidden ${
+            // Above the tap-away layer (z-40) while the drawer is open, so the
+            // close button receives the tap; below the drawer itself (z-50).
+            menuOpen ? "z-[45]" : "z-30"
+          }`}
+        >
           <Link
             href="/"
             className={`text-sm font-semibold tracking-tight text-zinc-900 transition-opacity duration-300 ${
@@ -140,7 +146,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="relative z-[55] -mr-2 flex h-10 w-10 items-center justify-center text-zinc-900"
+            className="-mr-2 flex h-10 w-10 items-center justify-center text-zinc-900"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               {[0, 1, 2].map((i) => {
