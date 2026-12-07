@@ -16,3 +16,11 @@ npm run build && npm start
 - `lib/filter.ts` handles search, category, price filtering and sorting.
 - `components/` holds the sidebar, grid, detail view, newsletter overlay and price slider.
 - `public/artworks/` holds the image files.
+
+## Customising
+
+1. Add your images to `public/artworks/`.
+2. Edit `lib/artworks.ts`. Each entry needs a title, year, category, medium, price, description and image (`src`, `width`, `height`).
+3. Change the site name in `lib/format.ts`.
+
+The newsletter form doesn't send anything. Connect a mailing service before relying on it.
