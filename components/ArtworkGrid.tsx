@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { Artwork } from "@/lib/artworks";
 import { formatPrice } from "@/lib/format";
+import type { FrameTransform } from "@/lib/frame";
 
 interface Props {
   items: Artwork[];
@@ -11,15 +12,17 @@ interface Props {
   hiddenId: string | null;
   onOpen: (artwork: Artwork, media: HTMLElement) => void;
   columns: number;
+  /** Newsletter frame transforms by artwork id; null when the frame is off. */
+  frame?: Map<string, FrameTransform> | null;
 }
 
-export default function ArtworkGrid({ items, waveKey, hiddenId, onOpen, columns }: Props) {
+export default function ArtworkGrid({ items, waveKey, hiddenId, onOpen, columns, frame = null }: Props) {
   if (items.length === 0) {
     return <p className="pt-1 text-xs text-zinc-400">Nothing matches these filters.</p>;
   }
 
   return (
-    <div className="archive-grid" key={waveKey}>
+    <div className={`archive-grid ${frame ? "is-framed" : ""}`} key={waveKey}>
       {items.map((a, i) => (
         <div
           key={a.id}
@@ -34,7 +37,8 @@ export default function ArtworkGrid({ items, waveKey, hiddenId, onOpen, columns 
               const media = e.currentTarget.querySelector<HTMLElement>("[data-media]");
               if (media) onOpen(a, media);
             }}
-            className="tile block w-full cursor-pointer"
+            className="tile frame-tile block w-full cursor-pointer"
+            style={frame?.get(a.id) ?? undefined}
           >
             <div
               data-media
