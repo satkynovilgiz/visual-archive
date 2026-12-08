@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const out = process.argv[2] ?? "public/artworks";
+const out = process.argv[2] ?? "public/placeholders";
 mkdirSync(out, { recursive: true });
 
 let seed = 7;
