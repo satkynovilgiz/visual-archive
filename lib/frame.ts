@@ -27,7 +27,7 @@ export function frameLayout(vw: number, vh: number, pad = 32): FrameLayout {
   const cellW = (vw - pad * 2) / cols;
   const size = Math.round(cellW * 0.58);
   // Square-ish cells: as many rows as fit, at least 3 so there is a centre.
-  const rows = Math.max(3, Math.floor((vh - pad * 2) / (cellW * 0.68)));
+  const rows = Math.max(3, Math.floor((vh - pad * 2) / (cellW * 0.66)));
   const cellH = (vh - pad * 2) / rows;
   // Centre hole: the middle columns, every row but the first and last.
   const holeCols = cols >= 7 ? 3 : cols - 2;
