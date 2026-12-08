@@ -56,7 +56,7 @@ export default function ArtworkGrid({ items, waveKey, hiddenId, onOpen, columns,
             <div className="tile-label pointer-events-none">
               <div className="tile-label-inner">
                 <span className="tile-name">{a.title}</span>
-                <span className="tile-price">{formatPrice(a.price)}</span>
+                {a.price !== undefined && <span className="tile-price">{formatPrice(a.price)}</span>}
               </div>
             </div>
           </button>

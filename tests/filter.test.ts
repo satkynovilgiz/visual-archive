@@ -116,6 +116,26 @@ describe("applyFilters", () => {
     });
   });
 
+  describe("artworks with unknown details", () => {
+    const bare = art({ id: "x", title: "Bare Work", category: undefined, subcategories: [], medium: undefined, dimensions: undefined, year: undefined, price: undefined });
+    const run = (f: Partial<FilterState>) => applyFilters([...items, bare], { ...base, ...f }).map((a) => a.id);
+
+    it("appear under All and in title search, including deep search", () => {
+      expect(run({})).toContain("x");
+      expect(run({ query: "bare" })).toEqual(["x"]);
+      expect(run({ query: "bare work", deep: true })).toEqual(["x"]);
+    });
+
+    it("are left out of category filters and narrowed price ranges", () => {
+      expect(run({ category: "paintings" })).not.toContain("x");
+      expect(run({ priceMin: 0, priceMax: 2000 })).not.toContain("x");
+    });
+
+    it("sort after priced works", () => {
+      expect(run({ sort: "price-asc" }).at(-1)).toBe("x");
+    });
+  });
+
   it("combines filters", () => {
     expect(ids({ category: "paintings", query: "iron", priceMin: 5000 })).toEqual(["d"]);
   });

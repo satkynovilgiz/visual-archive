@@ -168,15 +168,21 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
 
           <div ref={contentRef} className="relative z-0 flex w-full max-w-md flex-col justify-self-start" style={appear}>
             <div key={artwork.id} className={`flex flex-col ${swapped ? "detail-swap" : ""}`}>
-            <span className="text-[10px] uppercase tracking-[0.08em] text-zinc-400">
-              {artwork.medium} · {artwork.year}
-            </span>
+            {(artwork.medium || artwork.year) && (
+              <span className="text-[10px] uppercase tracking-[0.08em] text-zinc-400">
+                {[artwork.medium, artwork.year].filter(Boolean).join(" · ")}
+              </span>
+            )}
             <h1 className="mt-1.5 text-lg leading-snug font-semibold tracking-tight text-zinc-900">{artwork.title}</h1>
-            <span className="mt-1.5 text-sm text-zinc-700">{formatPrice(artwork.price)}</span>
+            {artwork.price !== undefined && (
+              <span className="mt-1.5 text-sm text-zinc-700">{formatPrice(artwork.price)}</span>
+            )}
             {artwork.description && (
               <p className="mt-3 text-xs leading-relaxed text-zinc-500">{artwork.description}</p>
             )}
-            <span className="mt-3 text-[10px] uppercase tracking-[0.08em] text-zinc-400">{artwork.dimensions}</span>
+            {artwork.dimensions && (
+              <span className="mt-3 text-[10px] uppercase tracking-[0.08em] text-zinc-400">{artwork.dimensions}</span>
+            )}
             {artwork.externalUrl && (
               <a
                 href={artwork.externalUrl}

@@ -30,9 +30,11 @@ function normalize(s: string) {
 function matchesQuery(a: Artwork, query: string, deep: boolean) {
   const q = normalize(query.trim());
   if (!q) return true;
-  if (!deep) return normalize(`${a.title} ${a.medium}`).includes(q);
+  if (!deep) return normalize(`${a.title} ${a.medium ?? ""}`).includes(q);
   const haystack = normalize(
-    [a.title, a.medium, a.description, a.dimensions, String(a.year), a.category, ...a.subcategories, ...a.tags].join(" "),
+    [a.title, a.medium, a.description, a.dimensions, a.year?.toString(), a.category, ...a.subcategories, ...a.tags]
+      .filter(Boolean)
+      .join(" "),
   );
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
@@ -40,7 +42,8 @@ function matchesQuery(a: Artwork, query: string, deep: boolean) {
 function matchesPrice(a: Artwork, min: number, max: number) {
   const full = min <= 0 && max >= PRICE_MAX;
   if (full) return true;
-  if (a.price === null) return false;
+  // Works without a numeric price (not for sale, or not listed) only show at full range.
+  if (a.price == null) return false;
   if (a.price < min) return false;
   return max >= PRICE_MAX || a.price <= max;
 }

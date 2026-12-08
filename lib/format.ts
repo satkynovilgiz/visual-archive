@@ -1,6 +1,8 @@
 import { SITE } from "./site";
 
-export function formatPrice(price: number | null): string {
+/** "" when no price is listed (undefined), "Not for sale" for null. */
+export function formatPrice(price: number | null | undefined): string {
+  if (price === undefined) return "";
   if (price === null) return "Not for sale";
   return `$${price.toLocaleString("en-US")}`;
 }

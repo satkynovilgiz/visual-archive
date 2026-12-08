@@ -11,6 +11,10 @@ describe("formatPrice", () => {
     expect(formatPrice(null)).toBe("Not for sale");
   });
 
+  it("shows nothing when no price is listed", () => {
+    expect(formatPrice(undefined)).toBe("");
+  });
+
   it("keeps zero as a price", () => {
     expect(formatPrice(0)).toBe("$0");
   });

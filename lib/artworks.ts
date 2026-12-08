@@ -26,13 +26,20 @@ export interface Artwork {
   id: string;
   slug: string;
   title: string;
-  year: number;
-  category: CategorySlug;
+  /** Omit when unknown; the year is then simply not shown. */
+  year?: number;
+  /** Omit when uncategorised; the work then appears only under "All". */
+  category?: CategorySlug;
   subcategories: string[];
-  medium: string;
-  dimensions: string;
-  /** Price in USD. Use null for works that are not for sale. */
-  price: number | null;
+  /** Omit when unknown. */
+  medium?: string;
+  /** Omit when unknown. */
+  dimensions?: string;
+  /**
+   * Price in USD. null = not for sale (shown as such);
+   * omit when no price is listed (nothing is shown).
+   */
+  price?: number | null;
   description: string;
   /** Extra words matched by deep search (Enter in the search box). */
   tags: string[];
@@ -1085,6 +1092,30 @@ export const artworks: Artwork[] = [
       height: 361,
       alt: "Iced matcha latte in a plastic cup",
     },
+    imageScale: 1,
+  },
+  // Added from public/artworks/. Titles come from the file names; no other
+  // details are known yet, so medium, year, size, price and category are omitted.
+  {
+    id: "aw-41",
+    slug: "kirsch-night",
+    title: "Kirsch Night",
+    subcategories: [],
+    description: "",
+    tags: [],
+    createdAt: "2026-12-08T03:13:54.000Z",
+    image: { src: "/artworks/kirsch-night.webp", width: 1051, height: 701, alt: "Kirsch Night" },
+    imageScale: 1,
+  },
+  {
+    id: "aw-42",
+    slug: "kirsch-systems",
+    title: "Kirsch Systems",
+    subcategories: [],
+    description: "",
+    tags: [],
+    createdAt: "2026-12-08T03:15:58.000Z",
+    image: { src: "/artworks/kirsch-systems.webp", width: 480, height: 320, alt: "Kirsch Systems" },
     imageScale: 1,
   },
 ];

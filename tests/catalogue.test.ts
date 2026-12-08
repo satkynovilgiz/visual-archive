@@ -13,6 +13,10 @@ describe("catalogue", () => {
 
   it("uses only declared categories and subcategories", () => {
     for (const a of artworks) {
+      if (a.category === undefined) {
+        expect(a.subcategories, `${a.id} subcategories without category`).toEqual([]);
+        continue;
+      }
       const cat = categories.find((c) => c.slug === a.category);
       expect(cat, `${a.id} category`).toBeDefined();
       for (const sub of a.subcategories) {
@@ -24,7 +28,7 @@ describe("catalogue", () => {
   it("has valid dates, prices, scales and image sizes", () => {
     for (const a of artworks) {
       expect(Number.isNaN(Date.parse(a.createdAt)), `${a.id} createdAt`).toBe(false);
-      if (a.price !== null) expect(a.price, `${a.id} price`).toBeGreaterThanOrEqual(0);
+      if (a.price != null) expect(a.price, `${a.id} price`).toBeGreaterThanOrEqual(0);
       expect(a.imageScale, `${a.id} imageScale`).toBeGreaterThan(0);
       expect(a.image.width, `${a.id} width`).toBeGreaterThan(0);
       expect(a.image.height, `${a.id} height`).toBeGreaterThan(0);

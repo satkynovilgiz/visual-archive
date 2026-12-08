@@ -30,7 +30,7 @@ The catalogue test also confirms that every image in `lib/artworks.ts` exists in
 
 ## Deploying
 
-The real images in `public/artworks/` are git-ignored. A deployment built from the repository (Vercel, for example) uses the placeholder art in `public/placeholders/` in their place. Titles and other details are unchanged. To show real images online, commit image files you have the rights to publish.
+Only artworks whose image file is present in `public/artworks/` are shown; the rest are left out at build time, so there are no broken images. Image files must be committed for a deployment built from the repository to include them.
 
 ## Customising
 
