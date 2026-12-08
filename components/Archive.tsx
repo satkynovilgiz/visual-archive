@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { PRICE_MAX, type Artwork, type Category } from "@/lib/artworks";
 import { applyFilters, type FilterState } from "@/lib/filter";
 import { HIDDEN, frameLayout, toCell, type FrameTransform } from "@/lib/frame";
+import { useColumns } from "@/lib/useColumns";
 import { SITE_NAME } from "@/lib/format";
 import ArtworkDetail from "./ArtworkDetail";
 import ArtworkGrid from "./ArtworkGrid";
@@ -20,20 +21,6 @@ const initialFilters: FilterState = {
   priceMin: 0,
   priceMax: PRICE_MAX,
 };
-
-function useColumns() {
-  const [cols, setCols] = useState(6);
-  useEffect(() => {
-    const read = () => {
-      const w = window.innerWidth;
-      setCols(w < 768 ? 3 : w < 1024 ? 4 : w < 1280 ? 5 : 6);
-    };
-    read();
-    window.addEventListener("resize", read);
-    return () => window.removeEventListener("resize", read);
-  }, []);
-  return cols;
-}
 
 export default function Archive({ artworks, categories }: { artworks: Artwork[]; categories: Category[] }) {
   const [filters, setFiltersState] = useState<FilterState>(initialFilters);
