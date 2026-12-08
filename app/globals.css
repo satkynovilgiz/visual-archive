@@ -68,6 +68,7 @@ body {
 }
 
 .tile-media-img {
+  opacity: 0;
   transition:
     transform var(--img-dur) cubic-bezier(0.2, 0, 0, 1),
     filter var(--img-dur) ease,
@@ -113,6 +114,9 @@ body {
   color: #71717a;
   font-size: 0.75rem;
 }
+
+/* Images fade in once loaded (the skeleton underneath fades out). */
+.tile-media-img.is-loaded { opacity: 1; }
 
 /* Staggered "wave" fade-in whenever the filtered set changes. */
 @keyframes tile-in {

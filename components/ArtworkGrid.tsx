@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import type { Artwork } from "@/lib/artworks";
 import { formatPrice } from "@/lib/format";
 import type { FrameTransform } from "@/lib/frame";
+import TileImage from "./TileImage";
 
 interface Props {
   items: Artwork[];
@@ -50,16 +50,7 @@ export default function ArtworkGrid({ items, waveKey, hiddenId, onOpen, columns,
                 className="tile-media-scale absolute inset-0"
                 style={{ "--image-scale": a.imageScale } as React.CSSProperties}
               >
-                <Image
-                  src={a.image.src}
-                  alt={a.image.alt}
-                  fill
-                  unoptimized={a.image.src.endsWith(".svg")}
-                  priority={i < 12}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="tile-media-img object-contain"
-                  draggable={false}
-                />
+                <TileImage src={a.image.src} alt={a.image.alt} priority={i < 12} index={i} />
               </div>
             </div>
             <div className="tile-label pointer-events-none">
