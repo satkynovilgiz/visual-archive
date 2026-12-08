@@ -28,10 +28,14 @@ The catalogue test also confirms that every image in `lib/artworks.ts` exists in
 - `components/` holds the sidebar, grid, detail view, newsletter overlay and price slider.
 - `public/artworks/` holds the image files.
 
+## Deploying
+
+The real images in `public/artworks/` are git-ignored. A deployment built from the repository (Vercel, for example) uses the placeholder art in `public/placeholders/` in their place. Titles and other details are unchanged. To show real images online, commit image files you have the rights to publish.
+
 ## Customising
 
 1. Add your images to `public/artworks/`.
 2. Edit `lib/artworks.ts`. Each entry needs a title, year, category, medium, price, description and image (`src`, `width`, `height`).
-3. Change the site name in `lib/format.ts`.
+3. Set the site name, links and contact email in `lib/site.ts`.
 
 The newsletter form doesn't send anything. Connect a mailing service before relying on it.
