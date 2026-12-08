@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Artwork } from "@/lib/artworks";
 import { formatPrice } from "@/lib/format";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 // Timings measured from the reference: image travels 560ms on
 // cubic-bezier(0.1, 0, 0, 1); text appears over 150ms, starting 310ms
@@ -32,6 +33,7 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
   const contentRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true);
   const phase = useRef<"opening" | "open" | "closing">("opening");
   const [shown, setShown] = useState(false);
   const reduced = useRef(false);
