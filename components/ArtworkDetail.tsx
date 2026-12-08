@@ -91,7 +91,7 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
     el.getAnimations().forEach((a) => a.cancel());
     const anim = el.animate([{ transform: "none" }, { transform: flip(origin, current) }], {
       duration: dur,
-      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      easing: "ease-in",
       fill: "both",
     });
     anim.onfinish = onClosed;
