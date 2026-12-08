@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE_NAME } from "@/lib/format";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 interface Props {
   open: boolean;
@@ -16,6 +17,8 @@ export default function Newsletter({ open, onClose }: Props) {
   const [notice, setNotice] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(rootRef, open);
 
   // Remember what opened the overlay and give focus back when it closes.
   useEffect(() => {
@@ -40,6 +43,7 @@ export default function Newsletter({ open, onClose }: Props) {
 
   return (
     <div
+      ref={rootRef}
       aria-hidden={!open}
       role="dialog"
       aria-modal={open}
