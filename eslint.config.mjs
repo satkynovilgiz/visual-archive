@@ -14,5 +14,6 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
 ]);
+// eslit-disable-next-line import/no-default-export
 
 export default eslintConfig;
