@@ -14,11 +14,25 @@ interface Props {
   columns: number;
   /** Newsletter frame transforms by artwork id; null when the frame is off. */
   frame?: Map<string, FrameTransform> | null;
+  /** True when there is no artwork at all, before any filtering. */
+  catalogueEmpty?: boolean;
 }
 
-export default function ArtworkGrid({ items, waveKey, hiddenId, onOpen, columns, frame = null }: Props) {
+export default function ArtworkGrid({
+  items,
+  waveKey,
+  hiddenId,
+  onOpen,
+  columns,
+  frame = null,
+  catalogueEmpty = false,
+}: Props) {
   if (items.length === 0) {
-    return <p className="pt-1 text-xs text-zinc-400">Nothing matches these filters.</p>;
+    return (
+      <p className="pt-1 text-xs text-zinc-400">
+        {catalogueEmpty ? "No artwork to show yet." : "Nothing matches these filters."}
+      </p>
+    );
   }
 
   return (

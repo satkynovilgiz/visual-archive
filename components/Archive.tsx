@@ -213,6 +213,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
             onOpen={open}
             columns={columns}
             frame={activeFrame}
+            catalogueEmpty={artworks.length === 0}
           />
         </main>
       </div>

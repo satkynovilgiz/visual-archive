@@ -36,11 +36,12 @@ describe("catalogue", () => {
     }
   });
 
-  // Images are git-ignored local files, so only check them when they exist.
-  const local = artworks.filter((a) =>
-    existsSync(join(process.cwd(), "public", decodeURIComponent(a.image.src))),
-  );
-  it.runIf(local.length > 0)("every image file referenced is present locally", () => {
-    expect(local.length).toBe(artworks.length);
+  // Must not be skipped: a clean checkout (CI, Vercel) without the image
+  // files is exactly the case that produced an empty production gallery.
+  it("every referenced image file exists in public/ (and so must be committed)", () => {
+    const missing = artworks
+      .map((a) => a.image.src)
+      .filter((src) => !existsSync(join(process.cwd(), "public", decodeURIComponent(src))));
+    expect(missing, "image files missing from public/ — are they committed to git?").toEqual([]);
   });
 });
