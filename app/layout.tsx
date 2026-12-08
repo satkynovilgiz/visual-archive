@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -14,8 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: SITE.name,
+  title: { default: SITE.name, template: `%s · ${SITE.name}` },
   description: SITE.description,
+  openGraph: { title: SITE.name, description: SITE.description, type: "website" },
+  twitter: { card: "summary", title: SITE.name, description: SITE.description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
