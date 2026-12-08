@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PRICE_MAX, type Artwork, type Category } from "@/lib/artworks";
 import { applyFilters, type FilterState } from "@/lib/filter";
+import { HIDDEN, frameLayout, toCell, type FrameTransform } from "@/lib/frame";
 import { SITE_NAME } from "@/lib/format";
 import ArtworkDetail from "./ArtworkDetail";
 import ArtworkGrid from "./ArtworkGrid";
@@ -43,6 +44,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
   const scrollRef = useRef<HTMLDivElement>(null);
   const columns = useColumns();
   const returnFocusId = useRef<string | null>(null);
+  const [frame, setFrame] = useState<Map<string, FrameTransform> | null>(null);
 
   // After the detail view closes and the grid is interactive again, return
   // keyboard focus to the tile of the artwork that was last shown.
@@ -93,6 +95,31 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
     [items, selected, tileMedia],
   );
 
+  // Newsletter frame: measure each tile's untransformed wrapper and send the
+  // first tiles (in grid order) to the ring of cells; fade out the rest.
+  useLayoutEffect(() => {
+    if (!newsletter) return;
+    const measure = () => {
+      const root = scrollRef.current;
+      if (!root) return;
+      const { cells } = frameLayout(window.innerWidth, window.innerHeight);
+      const next = new Map<string, FrameTransform>();
+      root.querySelectorAll<HTMLElement>("[data-id]").forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        next.set(el.dataset.id!, cells[i] ? toCell({ x: r.left, y: r.top, width: r.width }, cells[i]) : HIDDEN);
+      });
+      setFrame(next);
+    };
+    const raf = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+    };
+  }, [newsletter]);
+  // A stale frame from the last opening is ignored once the newsletter closes.
+  const activeFrame = newsletter ? frame : null;
+
   // The grid lives in its own scroll container, so the page behind the
   // overlay never moves: scroll position is preserved when the detail closes.
   const overlayOpen = selected !== null || newsletter;
@@ -110,6 +137,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
         }}
         onNavigate={() => scrollRef.current?.scrollTo({ top: 0 })}
         inert={overlayOpen}
+        away={newsletter}
       />
 
       {/* Tap-away area for the mobile drawer */}
@@ -121,9 +149,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
 
       <div
         ref={scrollRef}
-        className={`no-scrollbar flex-1 overflow-y-auto overscroll-contain transition-opacity duration-700 ease-out ${
-          newsletter ? "opacity-0" : "opacity-100"
-        }`}
+        className="no-scrollbar flex-1 overflow-y-auto overscroll-contain"
         inert={overlayOpen}
       >
         <header
@@ -185,7 +211,14 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
         </header>
 
         <main className="px-4 py-6 sm:px-8 sm:py-8 md:pl-[18rem]">
-          <ArtworkGrid items={items} waveKey={waveKey} hiddenId={hiddenId} onOpen={open} columns={columns} />
+          <ArtworkGrid
+            items={items}
+            waveKey={waveKey}
+            hiddenId={hiddenId}
+            onOpen={open}
+            columns={columns}
+            frame={activeFrame}
+          />
         </main>
       </div>
 
