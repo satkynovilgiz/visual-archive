@@ -38,7 +38,7 @@ export default function Sidebar({ open, categories, filters, setFilters, onNewsl
   return (
     <aside
       inert={inert}
-      className={`no-scrollbar fixed inset-y-0 left-0 z-50 flex h-full w-60 max-w-[72vw] shrink-0 flex-col gap-6 overflow-y-auto overscroll-contain bg-white px-5 pb-4 pt-6 shadow-xl transition-transform duration-300 ease-out md:static md:z-auto md:w-64 md:max-w-none md:translate-x-0 md:px-8 md:py-8 md:shadow-none md:duration-[600ms] md:ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`no-scrollbar fixed inset-y-0 left-0 z-50 flex h-full w-60 max-w-[72vw] shrink-0 flex-col gap-6 overflow-y-auto overscroll-contain bg-white px-5 pb-4 pt-6 shadow-xl transition-transform duration-300 ease-out md:z-40 md:w-64 md:max-w-none md:translate-x-0 md:px-8 md:py-8 md:shadow-none md:duration-[600ms] md:ease-[cubic-bezier(0.16,1,0.3,1)] ${
         open ? "translate-x-0" : "-translate-x-full"
       }`}
     >

@@ -184,7 +184,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
           </button>
         </header>
 
-        <main className="px-4 py-6 sm:px-8 sm:py-8">
+        <main className="px-4 py-6 sm:px-8 sm:py-8 md:pl-[18rem]">
           <ArtworkGrid items={items} waveKey={waveKey} hiddenId={hiddenId} onOpen={open} columns={columns} />
         </main>
       </div>
