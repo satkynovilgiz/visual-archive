@@ -35,6 +35,9 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
   const phase = useRef<"opening" | "open" | "closing">("opening");
   const [shown, setShown] = useState(false);
   const reduced = useRef(false);
+  // The first artwork flies in from its tile; later ones (arrow keys) cross-fade.
+  const [firstId] = useState(artwork.id);
+  const swapped = artwork.id !== firstId;
 
   // Opening: fly the image from the tile into place.
   useLayoutEffect(() => {
@@ -156,12 +159,13 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
                 priority
                 unoptimized={artwork.image.src.endsWith(".svg")}
                 sizes="(max-width: 768px) 100vw, 560px"
-                className="object-contain"
+                className={`object-contain ${swapped ? "detail-swap" : ""}`}
               />
             </div>
           </div>
 
           <div ref={contentRef} className="relative z-0 flex w-full max-w-md flex-col justify-self-start" style={appear}>
+            <div key={artwork.id} className={`flex flex-col ${swapped ? "detail-swap" : ""}`}>
             <span className="text-[10px] uppercase tracking-[0.08em] text-zinc-400">
               {artwork.medium} · {artwork.year}
             </span>
@@ -182,6 +186,7 @@ export default function ArtworkDetail({ artwork, getOriginRect, onClosingStart, 
                 View work ↗
               </a>
             )}
+            </div>
           </div>
         </div>
       </div>

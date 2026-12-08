@@ -138,7 +138,15 @@ body {
 .is-framed .tile-label { opacity: 0 !important; }
 .is-framed .tile-media-img { transform: none !important; }
 
+/* Detail view: stepping between artworks cross-fades image and text. */
+@keyframes detail-swap {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.detail-swap { animation: detail-swap 220ms ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
+  .detail-swap { animation: none; }
   .frame-tile { transition: opacity 200ms; }
   .tile-wave { animation: none; }
   .tile-media-img, .tile-label, .tile-label-inner { transition: none; }
