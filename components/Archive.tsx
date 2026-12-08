@@ -57,6 +57,14 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
       ?.focus({ preventScroll: true });
   }, [selected]);
 
+  // Escape closes the mobile drawer.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   const setFilters = useCallback((u: Partial<FilterState>) => setFiltersState((f) => ({ ...f, ...u })), []);
   const items = useMemo(() => applyFilters(artworks, filters), [artworks, filters]);
   const waveKey = useMemo(() => items.map((a) => a.id).join(","), [items]);

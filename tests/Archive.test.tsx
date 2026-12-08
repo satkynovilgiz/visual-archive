@@ -81,6 +81,13 @@ describe("Archive", () => {
     expect(nl.getAttribute("aria-hidden")).toBe("true");
   });
 
+  it("closes the mobile menu with Escape", () => {
+    render(<Archive artworks={artworks} categories={categories} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.getByRole("button", { name: "Open menu" }).getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("toggles the mobile menu label", () => {
     render(<Archive artworks={artworks} categories={categories} />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
