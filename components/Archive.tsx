@@ -125,7 +125,7 @@ export default function Archive({ artworks, categories }: { artworks: Artwork[];
   const overlayOpen = selected !== null || newsletter;
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-dvh overflow-hidden">
       <Sidebar
         open={menuOpen}
         categories={categories}
