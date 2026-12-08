@@ -1094,28 +1094,4 @@ export const artworks: Artwork[] = [
     },
     imageScale: 1,
   },
-  // Added from public/artworks/. Titles come from the file names; no other
-  // details are known yet, so medium, year, size, price and category are omitted.
-  {
-    id: "aw-41",
-    slug: "kirsch-night",
-    title: "Kirsch Night",
-    subcategories: [],
-    description: "",
-    tags: [],
-    createdAt: "2026-12-08T03:13:54.000Z",
-    image: { src: "/artworks/kirsch-night.webp", width: 1051, height: 701, alt: "Kirsch Night" },
-    imageScale: 1,
-  },
-  {
-    id: "aw-42",
-    slug: "kirsch-systems",
-    title: "Kirsch Systems",
-    subcategories: [],
-    description: "",
-    tags: [],
-    createdAt: "2026-12-08T03:15:58.000Z",
-    image: { src: "/artworks/kirsch-systems.webp", width: 480, height: 320, alt: "Kirsch Systems" },
-    imageScale: 1,
-  },
 ];
